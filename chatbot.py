@@ -2,6 +2,8 @@ import os
 import json
 import time
 from pathlib import Path
+from openai import APIConnectionError, APIStatusError
+
 
 from dotenv import load_dotenv
 from openai import OpenAI
