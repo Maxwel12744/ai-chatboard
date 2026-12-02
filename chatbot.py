@@ -1,6 +1,10 @@
 import os 
 from dotenv import load_dotenv
 from openai import OpenAI
+import json
+from pathlib import Path
+
+HISTORY_FILE = Path("conversation.json")
 
 load_dotenv()
 
