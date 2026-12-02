@@ -43,7 +43,32 @@ def save_messages(messages):
 
 # ---------- API call with retries ----------
 
+from openai import APIConnectionError, APIStatusError
 
+def get_reply(messages):
+    """Send the conversation to the model. Retry only on temporary errors."""
+    for attempt in range(MAX_RETRIES):
+        try:
+            response = client.chat.completions.create(
+                model=MODEL,
+                messages=messages,
+            )
+            return response.choices[0].message.content
+
+        except APIStatusError as e:
+            print(f"Error {e.status_code}: {e}")
+            # 429 (rate limit) and 5xx (server problems) are temporary: retry.
+            # Anything else (401, 403, 404...) will not fix itself: stop.
+            if e.status_code != 429 and e.status_code < 500:
+                return None
+
+        except APIConnectionError as e:
+            print(f"Connection problem: {e}")
+
+        if attempt < MAX_RETRIES - 1:
+            time.sleep(2 ** attempt)
+
+    return None
 
 # ---------- Chat loop ----------
 def main():
