@@ -17,6 +17,21 @@ SYSTEM_PROMPT = "You are a friendly Python tutor. Keep answers short and clear."
 MAX_MESSAGES = 20   # keep only the most recent messages
 
 messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+def load_messages():
+    """Load saved messages, or start fresh if there is no valid file."""
+    if HISTORY_FILE.exists():
+        try:
+            with open(HISTORY_FILE, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except (json.JSONDecodeError, OSError):
+            print("Could not read the saved conversation. Starting fresh.")
+    return [{"role": "system", "content": SYSTEM_PROMPT}]
+
+
+def save_messages(messages):
+    """Write the messages list to disk as JSON."""
+    with open(HISTORY_FILE, "w", encoding="utf-8") as f:
+        json.dump(messages, f, indent=2, ensure_ascii=False)
 
 while True:
     user_input = input("You: ")
