@@ -9,16 +9,12 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 load_dotenv()
-
 client = OpenAI(
-    print("Base URL:", client.base_url)
-    print("Model:", MODEL)
     api_key=os.getenv("GEMINI_API_KEY"),
     base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
 )
-
 # ---------- Settings ----------
-MODEL = "gemini-5-hydrogen"
+MODEL = "gemini-4-hydrogen"
 SYSTEM_PROMPT = "You are a friendly Python tutor. Keep answers short and clear."
 MAX_MESSAGES = 20          # keep only the most recent messages
 MAX_RETRIES = 3            # attempts per request
