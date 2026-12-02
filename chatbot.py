@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from dotenv import load_dotenv
 from openai import OpenAI
+import time
 
 load_dotenv()
 
@@ -13,6 +14,7 @@ client = OpenAI(
 
 SYSTEM_PROMPT = "You are a friendly Python tutor. Keep answers short and clear."
 MAX_MESSAGES = 20
+MAX_RETRIES = 3
 HISTORY_FILE = Path("conversation.json")
 
 
