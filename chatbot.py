@@ -1,10 +1,8 @@
-import os 
-from dotenv import load_dotenv
-from openai import OpenAI
+import os
 import json
 from pathlib import Path
-
-HISTORY_FILE = Path("conversation.json")
+from dotenv import load_dotenv
+from openai import OpenAI
 
 load_dotenv()
 
@@ -14,11 +12,11 @@ client = OpenAI(
 )
 
 SYSTEM_PROMPT = "You are a friendly Python tutor. Keep answers short and clear."
-MAX_MESSAGES = 20   # keep only the most recent messages
+MAX_MESSAGES = 20
+HISTORY_FILE = Path("conversation.json")
 
-messages = load_messages()
+
 def load_messages():
-    """Load saved messages, or start fresh if there is no valid file."""
     if HISTORY_FILE.exists():
         try:
             with open(HISTORY_FILE, "r", encoding="utf-8") as f:
@@ -29,9 +27,11 @@ def load_messages():
 
 
 def save_messages(messages):
-    """Write the messages list to disk as JSON."""
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
         json.dump(messages, f, indent=2, ensure_ascii=False)
+
+
+messages = load_messages()
 
 while True:
     user_input = input("You: ")
@@ -47,14 +47,14 @@ while True:
         )
     except Exception as e:
         print("Error:", e)
-        messages.pop()          # remove the failed user message
+        messages.pop()
         continue
 
     reply = response.choices[0].message.content
     print("Bot:", reply)
     messages.append({"role": "assistant", "content": reply})
 
-    # keep the system prompt plus the last MAX_MESSAGES messages
     if len(messages) > MAX_MESSAGES + 1:
         messages = [messages[0]] + messages[-MAX_MESSAGES:]
 
+    save_messages(messages)
