@@ -16,7 +16,7 @@ client = OpenAI(
 SYSTEM_PROMPT = "You are a friendly Python tutor. Keep answers short and clear."
 MAX_MESSAGES = 20   # keep only the most recent messages
 
-messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+messages = load_messages()
 def load_messages():
     """Load saved messages, or start fresh if there is no valid file."""
     if HISTORY_FILE.exists():
