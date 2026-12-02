@@ -14,7 +14,7 @@ client = OpenAI(
 )
 
 # ---------- Settings ----------
-MODEL = "gemini-4-hydrogen"
+MODEL = "gemini-5-hydrogen"
 SYSTEM_PROMPT = "You are a friendly Python tutor. Keep answers short and clear."
 MAX_MESSAGES = 20          # keep only the most recent messages
 MAX_RETRIES = 3            # attempts per request
