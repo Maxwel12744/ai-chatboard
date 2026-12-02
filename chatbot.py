@@ -42,20 +42,7 @@ def save_messages(messages):
 
 
 # ---------- API call with retries ----------
-def get_reply(messages):
-    """Send the conversation to the model. Retry on errors. Return text or None."""
-    for attempt in range(MAX_RETRIES):
-        try:
-            response = client.chat.completions.create(
-                model=MODEL,
-                messages=messages,
-            )
-            return response.choices[0].message.content
-        except Exception as e:
-            print(f"Error: {e} (attempt {attempt + 1}/{MAX_RETRIES})")
-            if attempt < MAX_RETRIES - 1:
-                time.sleep(2 ** attempt)   # wait 1s, then 2s
-    return None
+
 
 
 # ---------- Chat loop ----------
